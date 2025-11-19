@@ -28,6 +28,7 @@ export default function MembershipApplication() {
     email: '',
     mobilePhone: '',
     workNature: '',
+    hasOtherMemberships: '',
     otherMemberships: '',
   });
   const [experienceAreas, setExperienceAreas] = useState<string[]>([]);
@@ -56,7 +57,9 @@ export default function MembershipApplication() {
                personalInfo.nationalId.length === 10 && 
                personalInfo.email.trim() !== '' && 
                personalInfo.mobilePhone.length === 8 && 
-               personalInfo.workNature.trim() !== '';
+               personalInfo.workNature.trim() !== '' &&
+               personalInfo.hasOtherMemberships.trim() !== '' &&
+               (personalInfo.hasOtherMemberships === 'no' || personalInfo.otherMemberships.trim() !== '');
       case 3:
         return experienceAreas.length > 0 && 
                (!experienceAreas.includes('other') || experienceOther.trim() !== '');
@@ -128,7 +131,7 @@ export default function MembershipApplication() {
           <img 
             src={logoUrl} 
             alt="Digiskills Logo" 
-            className="h-16 md:h-20"
+            className="h-32 md:h-60"
             data-testid="img-logo"
           />
           <LanguageToggle 

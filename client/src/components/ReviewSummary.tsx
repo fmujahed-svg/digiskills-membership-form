@@ -14,6 +14,7 @@ interface ReviewSummaryProps {
     email: string;
     mobilePhone: string;
     workNature: string;
+    hasOtherMemberships: string;
     otherMemberships: string;
     experienceAreas: string[];
     experienceOther: string;
@@ -104,7 +105,7 @@ export default function ReviewSummary({ language, data, agreed, onAgreedChange, 
               <dt className="text-sm text-muted-foreground">
                 {language === 'ar' ? 'رقم الهاتف' : 'Phone'}
               </dt>
-              <dd className="text-foreground">{data.mobilePhone || '-'}</dd>
+              <dd className="text-foreground" dir="ltr">{data.mobilePhone ? `07${data.mobilePhone}` : '-'}</dd>
             </div>
           </div>
           <div>
@@ -113,14 +114,16 @@ export default function ReviewSummary({ language, data, agreed, onAgreedChange, 
             </dt>
             <dd className="text-foreground">{data.workNature || '-'}</dd>
           </div>
-          {data.otherMemberships && (
-            <div>
-              <dt className="text-sm text-muted-foreground">
-                {language === 'ar' ? 'عضويات أخرى' : 'Other Memberships'}
-              </dt>
-              <dd className="text-foreground">{data.otherMemberships}</dd>
-            </div>
-          )}
+          <div>
+            <dt className="text-sm text-muted-foreground">
+              {language === 'ar' ? 'عضوية في جمعيات أخرى' : 'Other Association Memberships'}
+            </dt>
+            <dd className="text-foreground">
+              {data.hasOtherMemberships === 'yes' 
+                ? (language === 'ar' ? `نعم - ${data.otherMemberships}` : `Yes - ${data.otherMemberships}`)
+                : (language === 'ar' ? 'لا' : 'No')}
+            </dd>
+          </div>
         </dl>
       </Card>
 

@@ -2,6 +2,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 interface PersonalInfoFormProps {
   language: 'ar' | 'en';
@@ -12,6 +13,7 @@ interface PersonalInfoFormProps {
     email: string;
     mobilePhone: string;
     workNature: string;
+    hasOtherMemberships: string;
     otherMemberships: string;
   };
   onChange: (field: string, value: string) => void;
@@ -24,7 +26,8 @@ const labels = {
   email: { ar: 'البريد الإلكتروني', en: 'Email' },
   mobilePhone: { ar: 'رقم الهاتف الخلوي', en: 'Mobile Phone' },
   workNature: { ar: 'طبيعة ومكان العمل', en: 'Nature and Place of Work' },
-  otherMemberships: { ar: 'هل لديك عضوية في جمعيات أخرى - حدد', en: 'Other Association Memberships (Optional)' },
+  hasOtherMemberships: { ar: 'هل لديك عضوية في جمعيات أخرى', en: 'Do you have other association memberships?' },
+  otherMemberships: { ar: 'حدد الجمعيات', en: 'Specify associations' },
 };
 
 const nationalities = [
@@ -128,7 +131,7 @@ export default function PersonalInfoForm({ language, formData, onChange }: Perso
             {language === 'ar' ? labels.mobilePhone.ar : labels.mobilePhone.en}
             <span className="text-destructive ml-1">*</span>
           </Label>
-          <div className="flex gap-2">
+          <div className="flex gap-2" dir="ltr">
             <div className="bg-muted rounded-lg px-3 flex items-center border text-muted-foreground font-medium">
               07
             </div>
@@ -164,18 +167,48 @@ export default function PersonalInfoForm({ language, formData, onChange }: Perso
         />
       </div>
 
-      <div className="space-y-2">
-        <Label htmlFor="otherMemberships">
-          {language === 'ar' ? labels.otherMemberships.ar : labels.otherMemberships.en}
+      <div className="space-y-4">
+        <Label>
+          {language === 'ar' ? labels.hasOtherMemberships.ar : labels.hasOtherMemberships.en}
+          <span className="text-destructive ml-1">*</span>
         </Label>
-        <Textarea
-          id="otherMemberships"
-          value={formData.otherMemberships}
-          onChange={(e) => onChange('otherMemberships', e.target.value)}
-          data-testid="input-other-memberships"
-          rows={3}
-          placeholder={language === 'ar' ? 'اختياري' : 'Optional'}
-        />
+        <RadioGroup
+          value={formData.hasOtherMemberships}
+          onValueChange={(value) => onChange('hasOtherMemberships', value)}
+          className="flex gap-6"
+          data-testid="radio-has-other-memberships"
+        >
+          <div className="flex items-center gap-2">
+            <RadioGroupItem value="yes" id="memberships-yes" data-testid="radio-memberships-yes" />
+            <Label htmlFor="memberships-yes" className="cursor-pointer font-normal">
+              {language === 'ar' ? 'نعم' : 'Yes'}
+            </Label>
+          </div>
+          <div className="flex items-center gap-2">
+            <RadioGroupItem value="no" id="memberships-no" data-testid="radio-memberships-no" />
+            <Label htmlFor="memberships-no" className="cursor-pointer font-normal">
+              {language === 'ar' ? 'لا' : 'No'}
+            </Label>
+          </div>
+        </RadioGroup>
+
+        {formData.hasOtherMemberships === 'yes' && (
+          <div className="space-y-2">
+            <Label htmlFor="otherMemberships">
+              {language === 'ar' ? labels.otherMemberships.ar : labels.otherMemberships.en}
+              <span className="text-destructive ml-1">*</span>
+            </Label>
+            <Textarea
+              id="otherMemberships"
+              value={formData.otherMemberships}
+              onChange={(e) => onChange('otherMemberships', e.target.value)}
+              data-testid="input-other-memberships"
+              rows={3}
+              required
+              placeholder={language === 'ar' ? 'أدخل أسماء الجمعيات...' : 'Enter association names...'}
+            />
+          </div>
+        )}
       </div>
     </div>
   );

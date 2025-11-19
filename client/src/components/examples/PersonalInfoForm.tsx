@@ -9,7 +9,8 @@ export default function PersonalInfoFormExample() {
     email: 'ahmad@example.com',
     mobilePhone: '12345678',
     workNature: 'مطور برمجيات',
-    otherMemberships: '',
+    hasOtherMemberships: 'yes',
+    otherMemberships: 'جمعية المبرمجين الأردنية',
   });
 
   const handleChange = (field: string, value: string) => {
