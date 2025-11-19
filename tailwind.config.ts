@@ -65,6 +65,8 @@ export default {
           foreground: "hsl(var(--sidebar-foreground) / <alpha-value>)",
           border: "hsl(var(--sidebar-border) / <alpha-value>)",
         },
+        navy: "hsl(var(--navy) / <alpha-value>)",
+        "light-blue": "hsl(var(--light-blue) / <alpha-value>)",
         "sidebar-primary": {
           DEFAULT: "hsl(var(--sidebar-primary) / <alpha-value>)",
           foreground: "hsl(var(--sidebar-primary-foreground) / <alpha-value>)",

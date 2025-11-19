@@ -28,6 +28,8 @@
   --popover-border: 210 8% 90%;
   --primary: 203 100% 43%;
   --primary-foreground: 0 0% 100%;
+  --navy: 195 94% 13%;
+  --light-blue: 197 100% 42%;
   --secondary: 210 9% 90%;
   --secondary-foreground: 210 14% 18%;
   --muted: 210 10% 92%;
@@ -43,7 +45,7 @@
   --chart-3: 210 80% 40%;
   --chart-4: 195 75% 42%;
   --chart-5: 208 85% 38%;
-  --font-sans: Open Sans, sans-serif;
+  --font-sans: Inter, Cairo, sans-serif;
   --font-serif: Georgia, serif;
   --font-mono: Menlo, monospace;
   --radius: .5rem;
@@ -112,6 +114,8 @@
   --popover-border: 210 14% 18%;
   --primary: 203 100% 43%;
   --primary-foreground: 0 0% 100%;
+  --navy: 195 94% 13%;
+  --light-blue: 197 100% 42%;
   --secondary: 210 14% 18%;
   --secondary-foreground: 210 8% 92%;
   --muted: 210 12% 16%;
