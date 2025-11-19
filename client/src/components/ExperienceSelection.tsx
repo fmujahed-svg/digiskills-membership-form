@@ -31,6 +31,7 @@ export default function ExperienceSelection({
           {language === 'ar' 
             ? 'هل لديك خبرة في مجال عمل الجمعية والعمل المرتكز على المهارات الرقمية:' 
             : 'Do you have experience in the association\'s field of work and digital skills-focused work:'}
+          <span className="text-destructive ml-1">*</span>
         </h3>
         <div className="grid md:grid-cols-2 gap-4">
           {experienceAreas.map((area) => (
@@ -56,6 +57,7 @@ export default function ExperienceSelection({
         <div className="space-y-2">
           <Label htmlFor="otherExperience">
             {language === 'ar' ? 'يرجى توضيح' : 'Please specify'}
+            <span className="text-destructive ml-1">*</span>
           </Label>
           <Input
             id="otherExperience"
@@ -64,6 +66,7 @@ export default function ExperienceSelection({
             data-testid="input-experience-other"
             className="h-12"
             placeholder={language === 'ar' ? 'أدخل التفاصيل...' : 'Enter details...'}
+            required
           />
         </div>
       )}

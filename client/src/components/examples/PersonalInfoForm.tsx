@@ -3,12 +3,12 @@ import PersonalInfoForm from '../PersonalInfoForm';
 
 export default function PersonalInfoFormExample() {
   const [formData, setFormData] = useState({
-    fullName: '',
-    nationality: '',
-    nationalId: '',
-    email: '',
-    mobilePhone: '',
-    workNature: '',
+    fullName: 'أحمد محمد علي',
+    nationality: 'أردني',
+    nationalId: '1234567890',
+    email: 'ahmad@example.com',
+    mobilePhone: '12345678',
+    workNature: 'مطور برمجيات',
     otherMemberships: '',
   });
 

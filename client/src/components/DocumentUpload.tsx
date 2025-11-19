@@ -65,6 +65,7 @@ export default function DocumentUpload({ language, file, onFileSelect }: Documen
       <div>
         <h3 className="text-lg font-semibold text-navy mb-2">
           {language === 'ar' ? 'صورة الهوية' : 'Civil ID Copy'}
+          <span className="text-destructive ml-1">*</span>
         </h3>
         <p className="text-sm text-muted-foreground mb-4">
           {language === 'ar' 

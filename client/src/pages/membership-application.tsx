@@ -51,10 +51,15 @@ export default function MembershipApplication() {
       case 1:
         return membershipType !== null;
       case 2:
-        return personalInfo.fullName && personalInfo.nationality && personalInfo.nationalId && 
-               personalInfo.email && personalInfo.mobilePhone && personalInfo.workNature;
+        return personalInfo.fullName.trim() !== '' && 
+               personalInfo.nationality.trim() !== '' && 
+               personalInfo.nationalId.length === 10 && 
+               personalInfo.email.trim() !== '' && 
+               personalInfo.mobilePhone.length === 8 && 
+               personalInfo.workNature.trim() !== '';
       case 3:
-        return experienceAreas.length > 0;
+        return experienceAreas.length > 0 && 
+               (!experienceAreas.includes('other') || experienceOther.trim() !== '');
       case 4:
         return civilIdFile !== null && signature !== null;
       case 5:
@@ -123,7 +128,7 @@ export default function MembershipApplication() {
           <img 
             src={logoUrl} 
             alt="Digiskills Logo" 
-            className="h-12 md:h-16"
+            className="h-16 md:h-20"
             data-testid="img-logo"
           />
           <LanguageToggle 

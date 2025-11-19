@@ -102,6 +102,7 @@ export default function SignatureCanvas({ language, signature, onSignatureChange
       <div className="flex items-center justify-between">
         <h3 className="text-lg font-semibold text-navy">
           {language === 'ar' ? 'التوقيع الإلكتروني' : 'Electronic Signature'}
+          <span className="text-destructive ml-1">*</span>
         </h3>
         <Button
           variant="ghost"

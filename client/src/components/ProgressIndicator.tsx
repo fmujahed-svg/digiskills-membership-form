@@ -20,10 +20,13 @@ const steps: Step[] = [
 ];
 
 export default function ProgressIndicator({ currentStep, language }: ProgressIndicatorProps) {
+  const isRTL = language === 'ar';
+  const displaySteps = isRTL ? [...steps].reverse() : steps;
+  
   return (
     <div className="w-full py-8">
-      <div className="flex items-center justify-between max-w-4xl mx-auto px-4">
-        {steps.map((step, index) => (
+      <div className={`flex items-center justify-between max-w-4xl mx-auto px-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
+        {displaySteps.map((step, index) => (
           <div key={step.id} className="flex items-center flex-1">
             <div className="flex flex-col items-center flex-1">
               <div
@@ -52,7 +55,7 @@ export default function ProgressIndicator({ currentStep, language }: ProgressInd
                 {language === 'ar' ? step.nameAr : step.nameEn}
               </span>
             </div>
-            {index < steps.length - 1 && (
+            {index < displaySteps.length - 1 && (
               <div
                 className={`h-0.5 flex-1 mx-2 transition-all ${
                   step.id < currentStep ? 'bg-light-blue' : 'bg-border'
